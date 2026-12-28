@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -37,14 +40,15 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-72878f5062ac77525eff4f3f040d9d1c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-217b1c7bb44dfde70ec107d445831370.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -94,16 +98,10 @@ ul.task-list li input[type="checkbox"] {
       window['quarto-listing-loaded']();
     }
   });
-
-  window.addEventListener('hashchange',() => {
-    if (window['quarto-listing-loaded']) {
-      window['quarto-listing-loaded']();
-    }
-  })
   </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -135,19 +133,18 @@ window.Quarto = {
 <link rel="stylesheet" href="styles.css">
 <link rel="alternate" type="application/rss+xml" title="Steven Wolf - Data World" href="index.xml" data-external="1"></head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top quarto-banner">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
     <span class="navbar-title">Steven Wolf - Data World</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -181,6 +178,7 @@ window.Quarto = {
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -206,9 +204,9 @@ window.Quarto = {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         
-    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(19)</span></div><div class="category" data-category="M0QlMjBNb2RlbA==">3D Model <span class="quarto-category-count">(1)</span></div><div class="category" data-category="M0QlMjBzeXN0ZW0=">3D system <span class="quarto-category-count">(3)</span></div><div class="category" data-category="QW5pbWF0aW5nJTIwUGxvdHM=">Animating Plots <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QnJpbmdpbmclMjBhJTIwbnVrZSUyMHRvJTIwYSUyMGZpc3QtZmlnaHQ=">Bringing a nuke to a fist-fight <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Q2xhc3Nlcw==">Classes <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Q2xhc3Nyb29tJTIwTW9kZWxzJTIwdnMlMjBSZWFsaXN0aWMlMjBNb2RlbHM=">Classroom Models vs Realistic Models <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Q3Jvc3MlMjBDb3VudHJ5JTIwRGF0YQ==">Cross Country Data <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RmluaXRlJTIwRGlmZmVyZW5jZSUyME1ldGhvZA==">Finite Difference Method <span class="quarto-category-count">(3)</span></div><div class="category" data-category="SGVhdCUyMEVxdWF0aW9u">Heat Equation <span class="quarto-category-count">(8)</span></div><div class="category" data-category="TWFuaW0=">Manim <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWFwcw==">Maps <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TW9kZWxpbmc=">Modeling <span class="quarto-category-count">(10)</span></div><div class="category" data-category="TW90aW9u">Motion <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(7)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(8)</span></div><div class="category" data-category="Um90YXRpb24=">Rotation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VGlkeVR1ZXNkYXk=">TidyTuesday <span class="quarto-category-count">(7)</span></div><div class="category" data-category="V2VhdGhlcg==">Weather <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V2ViLXNjcmFwaW5n">Web-scraping <span class="quarto-category-count">(1)</span></div><div class="category" data-category="WWFwcGluZw==">Yapping <span class="quarto-category-count">(1)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categories</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">All <span class="quarto-category-count">(20)</span></div><div class="category" data-category="M0QlMjBNb2RlbA==">3D Model <span class="quarto-category-count">(1)</span></div><div class="category" data-category="M0QlMjBzeXN0ZW0=">3D system <span class="quarto-category-count">(3)</span></div><div class="category" data-category="QW5pbWF0aW5nJTIwUGxvdHM=">Animating Plots <span class="quarto-category-count">(1)</span></div><div class="category" data-category="QnJpbmdpbmclMjBhJTIwbnVrZSUyMHRvJTIwYSUyMGZpc3QtZmlnaHQ=">Bringing a nuke to a fist-fight <span class="quarto-category-count">(3)</span></div><div class="category" data-category="Q2xhc3Nlcw==">Classes <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Q2xhc3Nyb29tJTIwTW9kZWxzJTIwdnMlMjBSZWFsaXN0aWMlMjBNb2RlbHM=">Classroom Models vs Realistic Models <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Q3Jvc3MlMjBDb3VudHJ5JTIwRGF0YQ==">Cross Country Data <span class="quarto-category-count">(1)</span></div><div class="category" data-category="RmluaXRlJTIwRGlmZmVyZW5jZSUyME1ldGhvZA==">Finite Difference Method <span class="quarto-category-count">(3)</span></div><div class="category" data-category="SGVhdCUyMEVxdWF0aW9u">Heat Equation <span class="quarto-category-count">(8)</span></div><div class="category" data-category="TWFuaW0=">Manim <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TWFwcw==">Maps <span class="quarto-category-count">(1)</span></div><div class="category" data-category="TW9kZWxpbmc=">Modeling <span class="quarto-category-count">(10)</span></div><div class="category" data-category="TW90aW9u">Motion <span class="quarto-category-count">(2)</span></div><div class="category" data-category="UHl0aG9u">Python <span class="quarto-category-count">(7)</span></div><div class="category" data-category="Ug==">R <span class="quarto-category-count">(9)</span></div><div class="category" data-category="Um90YXRpb24=">Rotation <span class="quarto-category-count">(1)</span></div><div class="category" data-category="VGlkeVR1ZXNkYXk=">TidyTuesday <span class="quarto-category-count">(8)</span></div><div class="category" data-category="V2VhdGhlcg==">Weather <span class="quarto-category-count">(1)</span></div><div class="category" data-category="V2ViLXNjcmFwaW5n">Web-scraping <span class="quarto-category-count">(1)</span></div><div class="category" data-category="WWFwcGluZw==">Yapping <span class="quarto-category-count">(1)</span></div></div></div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content" tabindex="-1">
 
 
 
@@ -220,15 +218,15 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1776124800000" data-listing-file-modified-sort="1776207014229" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="914">
-<div class="thumbnail"><a href="./posts/tt20260413/birds.html" class="no-external">
+<div class="quarto-post image-right" data-index="0" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1798416000000" data-listing-file-modified-sort="1798477856318" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="12" data-listing-word-count-sort="2260">
+<div class="thumbnail"><a href="./posts/tt20261229/oligopolyAPC.html" class="no-external-icon">
 
-<p class="card-img-top"><img loading='lazy' src="posts/tt20260413/birds_files/figure-html/unnamed-chunk-5-1.png"  class="thumbnail-image card-img"/></p>
+<p class="card-img-top"><img loading='lazy' src="posts/tt20261229/oligopolyAPC_files/figure-html/unnamed-chunk-3-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/tt20260413/birds.html" class="no-external">Bird Sightings At Sea</a>
+<a href="./posts/tt20261229/oligopolyAPC.html" class="no-external-icon">Who Profits From Open Access?</a>
 </h3>
 <div class="listing-categories">
 
@@ -237,12 +235,48 @@ window.Quarto = {
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/tt20260413/birds.html" class="no-external">
-I’m back doing some #TidyTuesday visualizations. This week let’s get bird-brained. The dataset has 2 objects (I have already joined the wind and sea data to the ships data):
-</a></div>
+<div class="listing-description">
+<a href="./posts/tt20261229/oligopolyAPC.html" class="no-external-icon">
+This week’s #TidyTuesday data comes from Butler and colleagues (2023), who estimated article processing charges (APCs) paid to five large academic publishers from 2015 to…<code></code><code></code><code></code><code></code>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/tt20260413/birds.html" class="no-external">
+<a href="./posts/tt20261229/oligopolyAPC.html" class="no-external-icon">
+<div class="listing-date">
+Dec 28, 2026
+</div>
+<div class="listing-author">
+Steven Wolf
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1776124800000" data-listing-file-modified-sort="1798477856307" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="914">
+<div class="thumbnail"><a href="./posts/tt20260413/birds.html" class="no-external-icon">
+
+<p class="card-img-top"><img loading='lazy' src="posts/tt20260413/birds_files/figure-html/unnamed-chunk-5-1.png"  class="thumbnail-image card-img"/></p>
+
+</a></div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./posts/tt20260413/birds.html" class="no-external-icon">Bird Sightings At Sea</a>
+</h3>
+<div class="listing-categories">
+
+<div class="listing-category" onclick="window.quartoListingCategory('VGlkeVR1ZXNkYXk='); return false;">TidyTuesday</div>
+
+<div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
+
+</div>
+<div class="listing-description">
+<a href="./posts/tt20260413/birds.html" class="no-external-icon">
+I’m back doing some #TidyTuesday visualizations. This week let’s get bird-brained. The dataset has 2 objects (I have already joined the wind and sea data to the ships data):
+</a>
+</div>
+</div>
+<div class="metadata">
+<a href="./posts/tt20260413/birds.html" class="no-external-icon">
 <div class="listing-date">
 Apr 14, 2026
 </div>
@@ -252,15 +286,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1764633600000" data-listing-file-modified-sort="1776207014224" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1630">
-<div class="thumbnail"><a href="./posts/tt20251202/explSnowman.html" class="no-external">
+<div class="quarto-post image-right" data-index="2" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1764633600000" data-listing-file-modified-sort="1798477856299" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1630">
+<div class="thumbnail"><a href="./posts/tt20251202/explSnowman.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/tt20251202/explSnowman_files/figure-html/unnamed-chunk-2-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/tt20251202/explSnowman.html" class="no-external">Sechseläuten Festival and Folk Wisdom</a>
+<a href="./posts/tt20251202/explSnowman.html" class="no-external-icon">Sechseläuten Festival and Folk Wisdom</a>
 </h3>
 <div class="listing-categories">
 
@@ -269,12 +303,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/tt20251202/explSnowman.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/tt20251202/explSnowman.html" class="no-external-icon">
 <p>Don’t tell Punxsutawney Phil that he has competition</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/tt20251202/explSnowman.html" class="no-external">
+<a href="./posts/tt20251202/explSnowman.html" class="no-external-icon">
 <div class="listing-date">
 Dec 2, 2025
 </div>
@@ -284,15 +320,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="Q3Jvc3MlMjBDb3VudHJ5JTIwRGF0YSUyQ1IlMkNQeXRob24=" data-listing-date-sort="1756857600000" data-listing-file-modified-sort="1776207014138" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="533">
-<div class="thumbnail"><a href="./posts/ccPage/crossCountry.html" class="no-external">
+<div class="quarto-post image-right" data-index="3" data-categories="Q3Jvc3MlMjBDb3VudHJ5JTIwRGF0YSUyQ1IlMkNQeXRob24=" data-listing-date-sort="1756857600000" data-listing-file-modified-sort="1798477856183" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="533">
+<div class="thumbnail"><a href="./posts/ccPage/crossCountry.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/ccPage/github.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/ccPage/crossCountry.html" class="no-external">A new project: Cross Country Data Viz</a>
+<a href="./posts/ccPage/crossCountry.html" class="no-external-icon">A new project: Cross Country Data Viz</a>
 </h3>
 <div class="listing-categories">
 
@@ -303,12 +339,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('UHl0aG9u'); return false;">Python</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/ccPage/crossCountry.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/ccPage/crossCountry.html" class="no-external-icon">
 <p>Visualizing Cross Country results.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/ccPage/crossCountry.html" class="no-external">
+<a href="./posts/ccPage/crossCountry.html" class="no-external-icon">
 <div class="listing-date">
 Sep 3, 2025
 </div>
@@ -318,15 +356,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNCcmluZ2luZyUyMGElMjBudWtlJTIwdG8lMjBhJTIwZmlzdC1maWdodCUyQzNEJTIwTW9kZWw=" data-listing-date-sort="1753833600000" data-listing-file-modified-sort="1776207014149" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="866">
-<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEqnRobinSlab.html" class="no-external">
+<div class="quarto-post image-right" data-index="4" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNCcmluZ2luZyUyMGElMjBudWtlJTIwdG8lMjBhJTIwZmlzdC1maWdodCUyQzNEJTIwTW9kZWw=" data-listing-date-sort="1753833600000" data-listing-file-modified-sort="1798477856193" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="866">
+<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEqnRobinSlab.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/heatEqnReset/slabTemp.gif"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/heatEqnReset/HeatEqnRobinSlab.html" class="no-external">Using the Heat Equation to model a real-world system (Part 5)</a>
+<a href="./posts/heatEqnReset/HeatEqnRobinSlab.html" class="no-external-icon">Using the Heat Equation to model a real-world system (Part 5)</a>
 </h3>
 <div class="listing-categories">
 
@@ -339,12 +377,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('M0QlMjBNb2RlbA=='); return false;">3D Model</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/heatEqnReset/HeatEqnRobinSlab.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/heatEqnReset/HeatEqnRobinSlab.html" class="no-external-icon">
 <p>Bringing a nuke to a fist-fight</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/heatEqnReset/HeatEqnRobinSlab.html" class="no-external">
+<a href="./posts/heatEqnReset/HeatEqnRobinSlab.html" class="no-external-icon">
 <div class="listing-date">
 Jul 30, 2025
 </div>
@@ -354,15 +394,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNCcmluZ2luZyUyMGElMjBudWtlJTIwdG8lMjBhJTIwZmlzdC1maWdodA==" data-listing-date-sort="1753315200000" data-listing-file-modified-sort="1776207014149" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1852">
-<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEqnRobinRod.html" class="no-external">
+<div class="quarto-post image-right" data-index="5" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNCcmluZ2luZyUyMGElMjBudWtlJTIwdG8lMjBhJTIwZmlzdC1maWdodA==" data-listing-date-sort="1753315200000" data-listing-file-modified-sort="1798477856193" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1852">
+<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEqnRobinRod.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/heatEqnReset/HeatEqnRobinRod_files/figure-html/cell-11-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/heatEqnReset/HeatEqnRobinRod.html" class="no-external">Using the Heat Equation to model a real-world system (Part 4)</a>
+<a href="./posts/heatEqnReset/HeatEqnRobinRod.html" class="no-external-icon">Using the Heat Equation to model a real-world system (Part 4)</a>
 </h3>
 <div class="listing-categories">
 
@@ -373,12 +413,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('QnJpbmdpbmclMjBhJTIwbnVrZSUyMHRvJTIwYSUyMGZpc3QtZmlnaHQ='); return false;">Bringing a nuke to a fist-fight</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/heatEqnReset/HeatEqnRobinRod.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/heatEqnReset/HeatEqnRobinRod.html" class="no-external-icon">
 <p>Bringing a nuke to a fist-fight</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/heatEqnReset/HeatEqnRobinRod.html" class="no-external">
+<a href="./posts/heatEqnReset/HeatEqnRobinRod.html" class="no-external-icon">
 <div class="listing-date">
 Jul 24, 2025
 </div>
@@ -388,15 +430,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNCcmluZ2luZyUyMGElMjBudWtlJTIwdG8lMjBhJTIwZmlzdC1maWdodA==" data-listing-date-sort="1753056000000" data-listing-file-modified-sort="1776207014149" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1496">
-<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEqnReset3.html" class="no-external">
+<div class="quarto-post image-right" data-index="6" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNCcmluZ2luZyUyMGElMjBudWtlJTIwdG8lMjBhJTIwZmlzdC1maWdodA==" data-listing-date-sort="1753056000000" data-listing-file-modified-sort="1798477856193" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1496">
+<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEqnReset3.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/heatEqnReset/HeatEqnReset3_files/figure-html/cell-10-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/heatEqnReset/HeatEqnReset3.html" class="no-external">Using the Heat Equation to model a real-world system (Part 3)</a>
+<a href="./posts/heatEqnReset/HeatEqnReset3.html" class="no-external-icon">Using the Heat Equation to model a real-world system (Part 3)</a>
 </h3>
 <div class="listing-categories">
 
@@ -407,12 +449,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('QnJpbmdpbmclMjBhJTIwbnVrZSUyMHRvJTIwYSUyMGZpc3QtZmlnaHQ='); return false;">Bringing a nuke to a fist-fight</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/heatEqnReset/HeatEqnReset3.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/heatEqnReset/HeatEqnReset3.html" class="no-external-icon">
 <p>Bringing a nuke to a fist-fight</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/heatEqnReset/HeatEqnReset3.html" class="no-external">
+<a href="./posts/heatEqnReset/HeatEqnReset3.html" class="no-external-icon">
 <div class="listing-date">
 Jul 21, 2025
 </div>
@@ -422,15 +466,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNDbGFzc3Jvb20lMjBNb2RlbHMlMjB2cyUyMFJlYWxpc3RpYyUyME1vZGVscw==" data-listing-date-sort="1752451200000" data-listing-file-modified-sort="1776207014149" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1750">
-<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEqnReset2.html" class="no-external">
+<div class="quarto-post image-right" data-index="7" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNDbGFzc3Jvb20lMjBNb2RlbHMlMjB2cyUyMFJlYWxpc3RpYyUyME1vZGVscw==" data-listing-date-sort="1752451200000" data-listing-file-modified-sort="1798477856193" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1750">
+<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEqnReset2.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/heatEqnReset/HeatEqnReset2_files/figure-html/cell-6-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/heatEqnReset/HeatEqnReset2.html" class="no-external">Using the Heat Equation to model a real-world system (Part 2)</a>
+<a href="./posts/heatEqnReset/HeatEqnReset2.html" class="no-external-icon">Using the Heat Equation to model a real-world system (Part 2)</a>
 </h3>
 <div class="listing-categories">
 
@@ -441,12 +485,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('Q2xhc3Nyb29tJTIwTW9kZWxzJTIwdnMlMjBSZWFsaXN0aWMlMjBNb2RlbHM='); return false;">Classroom Models vs Realistic Models</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/heatEqnReset/HeatEqnReset2.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/heatEqnReset/HeatEqnReset2.html" class="no-external-icon">
 <p>Why is this so gosh-darn hard sometimes?</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/heatEqnReset/HeatEqnReset2.html" class="no-external">
+<a href="./posts/heatEqnReset/HeatEqnReset2.html" class="no-external-icon">
 <div class="listing-date">
 Jul 14, 2025
 </div>
@@ -456,15 +502,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNDbGFzc3Jvb20lMjBNb2RlbHMlMjB2cyUyMFJlYWxpc3RpYyUyME1vZGVscyUyQ1lhcHBpbmc=" data-listing-date-sort="1752364800000" data-listing-file-modified-sort="1776207014149" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1681">
-<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEquationReset.html" class="no-external">
+<div class="quarto-post image-right" data-index="8" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDTW9kZWxpbmclMkNDbGFzc3Jvb20lMjBNb2RlbHMlMjB2cyUyMFJlYWxpc3RpYyUyME1vZGVscyUyQ1lhcHBpbmc=" data-listing-date-sort="1752364800000" data-listing-file-modified-sort="1798477856193" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1681">
+<div class="thumbnail"><a href="./posts/heatEqnReset/HeatEquationReset.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/heatEqnReset/HeatEquationReset_files/figure-html/cell-2-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/heatEqnReset/HeatEquationReset.html" class="no-external">Using the Heat Equation to model a real-world system (Part 1)</a>
+<a href="./posts/heatEqnReset/HeatEquationReset.html" class="no-external-icon">Using the Heat Equation to model a real-world system (Part 1)</a>
 </h3>
 <div class="listing-categories">
 
@@ -477,12 +523,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('WWFwcGluZw=='); return false;">Yapping</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/heatEqnReset/HeatEquationReset.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/heatEqnReset/HeatEquationReset.html" class="no-external-icon">
 <p>Why is this so gosh-darn hard sometimes?</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/heatEqnReset/HeatEquationReset.html" class="no-external">
+<a href="./posts/heatEqnReset/HeatEquationReset.html" class="no-external-icon">
 <div class="listing-date">
 Jul 13, 2025
 </div>
@@ -492,15 +540,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="UHl0aG9uJTJDTW9kZWxpbmclMkNDbGFzc2VzJTJDTW90aW9uJTJDUm90YXRpb24lMkNNYW5pbQ==" data-listing-date-sort="1745625600000" data-listing-file-modified-sort="1776207014141" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2104">
-<div class="thumbnail"><a href="./posts/collision/puckStickCollision.html" class="no-external">
+<div class="quarto-post image-right" data-index="9" data-categories="UHl0aG9uJTJDTW9kZWxpbmclMkNDbGFzc2VzJTJDTW90aW9uJTJDUm90YXRpb24lMkNNYW5pbQ==" data-listing-date-sort="1745625600000" data-listing-file-modified-sort="1798477856185" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="11" data-listing-word-count-sort="2104">
+<div class="thumbnail"><a href="./posts/collision/puckStickCollision.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/collision/puckStickDemo.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/collision/puckStickCollision.html" class="no-external">Puck, meet stick</a>
+<a href="./posts/collision/puckStickCollision.html" class="no-external-icon">Puck, meet stick</a>
 </h3>
 <div class="listing-categories">
 
@@ -517,12 +565,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('TWFuaW0='); return false;">Manim</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/collision/puckStickCollision.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/collision/puckStickCollision.html" class="no-external-icon">
 <p>A story involving getting Manim to work to produce a visualization of motion.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/collision/puckStickCollision.html" class="no-external">
+<a href="./posts/collision/puckStickCollision.html" class="no-external-icon">
 <div class="listing-date">
 Apr 26, 2025
 </div>
@@ -532,15 +582,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="9" data-categories="UHl0aG9uJTJDTW9kZWxpbmclMkNDbGFzc2VzJTJDTW90aW9u" data-listing-date-sort="1741219200000" data-listing-file-modified-sort="1776207014212" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3281">
-<div class="thumbnail"><a href="./posts/projectileMotion/projectileMotionWithDrag.html" class="no-external">
+<div class="quarto-post image-right" data-index="10" data-categories="UHl0aG9uJTJDTW9kZWxpbmclMkNDbGFzc2VzJTJDTW90aW9u" data-listing-date-sort="1741219200000" data-listing-file-modified-sort="1798477856285" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="17" data-listing-word-count-sort="3281">
+<div class="thumbnail"><a href="./posts/projectileMotion/projectileMotionWithDrag.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/projectileMotion/spherical-cow.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/projectileMotion/projectileMotionWithDrag.html" class="no-external">Ready, Aim, Compute!</a>
+<a href="./posts/projectileMotion/projectileMotionWithDrag.html" class="no-external-icon">Ready, Aim, Compute!</a>
 </h3>
 <div class="listing-categories">
 
@@ -553,12 +603,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('TW90aW9u'); return false;">Motion</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/projectileMotion/projectileMotionWithDrag.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/projectileMotion/projectileMotionWithDrag.html" class="no-external-icon">
 <p>Physics 1 physics vs.&nbsp;real world physics. Sorry, the world isn’t filled with spherical cows in a vacuum</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/projectileMotion/projectileMotionWithDrag.html" class="no-external">
+<a href="./posts/projectileMotion/projectileMotionWithDrag.html" class="no-external-icon">
 <div class="listing-date">
 Mar 6, 2025
 </div>
@@ -568,15 +620,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="10" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDUHl0aG9uJTJDTW9kZWxpbmclMkMzRCUyMHN5c3RlbSUyQ0Zpbml0ZSUyMERpZmZlcmVuY2UlMjBNZXRob2QlMkNBbmltYXRpbmclMjBQbG90cw==" data-listing-date-sort="1733788800000" data-listing-file-modified-sort="1776207014147" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1802">
-<div class="thumbnail"><a href="./posts/heatEqn2/hotBoxViz.html" class="no-external">
+<div class="quarto-post image-right" data-index="11" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDUHl0aG9uJTJDTW9kZWxpbmclMkMzRCUyMHN5c3RlbSUyQ0Zpbml0ZSUyMERpZmZlcmVuY2UlMjBNZXRob2QlMkNBbmltYXRpbmclMjBQbG90cw==" data-listing-date-sort="1733788800000" data-listing-file-modified-sort="1798477856192" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1802">
+<div class="thumbnail"><a href="./posts/heatEqn2/hotBoxViz.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/heatEqn2/hotBoxToyViz241210.gif"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/heatEqn2/hotBoxViz.html" class="no-external">Modeling Heat Flow - Part 2b</a>
+<a href="./posts/heatEqn2/hotBoxViz.html" class="no-external-icon">Modeling Heat Flow - Part 2b</a>
 </h3>
 <div class="listing-categories">
 
@@ -593,12 +645,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('QW5pbWF0aW5nJTIwUGxvdHM='); return false;">Animating Plots</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/heatEqn2/hotBoxViz.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/heatEqn2/hotBoxViz.html" class="no-external-icon">
 <p>Visualizing a (toy) hot box</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/heatEqn2/hotBoxViz.html" class="no-external">
+<a href="./posts/heatEqn2/hotBoxViz.html" class="no-external-icon">
 <div class="listing-date">
 Dec 10, 2024
 </div>
@@ -608,15 +662,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="11" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDUHl0aG9uJTJDTW9kZWxpbmclMkMzRCUyMHN5c3RlbSUyQ0Zpbml0ZSUyMERpZmZlcmVuY2UlMjBNZXRob2Q=" data-listing-date-sort="1733702400000" data-listing-file-modified-sort="1776207014146" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="25" data-listing-word-count-sort="4828">
-<div class="thumbnail"><a href="./posts/heatEqn2/heatEqn2.html" class="no-external">
+<div class="quarto-post image-right" data-index="12" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDUHl0aG9uJTJDTW9kZWxpbmclMkMzRCUyMHN5c3RlbSUyQ0Zpbml0ZSUyMERpZmZlcmVuY2UlMjBNZXRob2Q=" data-listing-date-sort="1733702400000" data-listing-file-modified-sort="1798477856191" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="25" data-listing-word-count-sort="4828">
+<div class="thumbnail"><a href="./posts/heatEqn2/heatEqn2.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/heatEqn2/heatEqn2_files/figure-html/cell-12-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/heatEqn2/heatEqn2.html" class="no-external">Modeling Heat Flow - Part 2</a>
+<a href="./posts/heatEqn2/heatEqn2.html" class="no-external-icon">Modeling Heat Flow - Part 2</a>
 </h3>
 <div class="listing-categories">
 
@@ -631,12 +685,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('RmluaXRlJTIwRGlmZmVyZW5jZSUyME1ldGhvZA=='); return false;">Finite Difference Method</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/heatEqn2/heatEqn2.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/heatEqn2/heatEqn2.html" class="no-external-icon">
 <p>Turning up the heat on the Heatbox</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/heatEqn2/heatEqn2.html" class="no-external">
+<a href="./posts/heatEqn2/heatEqn2.html" class="no-external-icon">
 <div class="listing-date">
 Dec 9, 2024
 </div>
@@ -646,15 +702,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="12" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDUHl0aG9uJTJDTW9kZWxpbmclMkMzRCUyMHN5c3RlbSUyQ0Zpbml0ZSUyMERpZmZlcmVuY2UlMjBNZXRob2Q=" data-listing-date-sort="1730592000000" data-listing-file-modified-sort="1776207014146" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2794">
-<div class="thumbnail"><a href="./posts/heatEqn1/modelHeatFlow.html" class="no-external">
+<div class="quarto-post image-right" data-index="13" data-categories="SGVhdCUyMEVxdWF0aW9uJTJDUHl0aG9uJTJDTW9kZWxpbmclMkMzRCUyMHN5c3RlbSUyQ0Zpbml0ZSUyMERpZmZlcmVuY2UlMjBNZXRob2Q=" data-listing-date-sort="1730592000000" data-listing-file-modified-sort="1798477856191" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="14" data-listing-word-count-sort="2794">
+<div class="thumbnail"><a href="./posts/heatEqn1/modelHeatFlow.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/heatEqn1/modelHeatFlow_files/figure-html/cell-9-output-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/heatEqn1/modelHeatFlow.html" class="no-external">Modeling Heat Flow</a>
+<a href="./posts/heatEqn1/modelHeatFlow.html" class="no-external-icon">Modeling Heat Flow</a>
 </h3>
 <div class="listing-categories">
 
@@ -669,12 +725,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('RmluaXRlJTIwRGlmZmVyZW5jZSUyME1ldGhvZA=='); return false;">Finite Difference Method</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/heatEqn1/modelHeatFlow.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/heatEqn1/modelHeatFlow.html" class="no-external-icon">
 <p>Torture is bad. Also, half of my house gets too warm/cold, and that’s not my favorite.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/heatEqn1/modelHeatFlow.html" class="no-external">
+<a href="./posts/heatEqn1/modelHeatFlow.html" class="no-external-icon">
 <div class="listing-date">
 Nov 3, 2024
 </div>
@@ -684,15 +742,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="13" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1725494400000" data-listing-file-modified-sort="1776207014223" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="917">
-<div class="thumbnail"><a href="./posts/tt20240903/stackOverflow.html" class="no-external">
+<div class="quarto-post image-right" data-index="14" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1725494400000" data-listing-file-modified-sort="1798477856298" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="917">
+<div class="thumbnail"><a href="./posts/tt20240903/stackOverflow.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/tt20240903/stackOverflow_files/figure-html/unnamed-chunk-3-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/tt20240903/stackOverflow.html" class="no-external">Stack Overflow Annual Developer Survey</a>
+<a href="./posts/tt20240903/stackOverflow.html" class="no-external-icon">Stack Overflow Annual Developer Survey</a>
 </h3>
 <div class="listing-categories">
 
@@ -701,12 +759,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/tt20240903/stackOverflow.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/tt20240903/stackOverflow.html" class="no-external-icon">
 <p>Where are Stack Overflow users working from? Let’s find out.</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/tt20240903/stackOverflow.html" class="no-external">
+<a href="./posts/tt20240903/stackOverflow.html" class="no-external-icon">
 <div class="listing-date">
 Sep 5, 2024
 </div>
@@ -716,15 +776,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="14" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1724112000000" data-listing-file-modified-sort="1776207014215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1346">
-<div class="thumbnail"><a href="./posts/tt20240819/englishMonarchy.html" class="no-external">
+<div class="quarto-post image-right" data-index="15" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1724112000000" data-listing-file-modified-sort="1798477856288" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="7" data-listing-word-count-sort="1346">
+<div class="thumbnail"><a href="./posts/tt20240819/englishMonarchy.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/tt20240819/englishMonarchy_files/figure-html/unnamed-chunk-8-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/tt20240819/englishMonarchy.html" class="no-external">English Monarchy</a>
+<a href="./posts/tt20240819/englishMonarchy.html" class="no-external-icon">English Monarchy</a>
 </h3>
 <div class="listing-categories">
 
@@ -733,12 +793,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/tt20240819/englishMonarchy.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/tt20240819/englishMonarchy.html" class="no-external-icon">
 This week’s #TidyTuesday is all about exploring English Monarchs and Marriages!
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/tt20240819/englishMonarchy.html" class="no-external">
+<a href="./posts/tt20240819/englishMonarchy.html" class="no-external-icon">
 <div class="listing-date">
 Aug 20, 2024
 </div>
@@ -748,15 +810,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="15" data-categories="VGlkeVR1ZXNkYXklMkNSJTJDTWFwcw==" data-listing-date-sort="1723593600000" data-listing-file-modified-sort="1776207014215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="960">
-<div class="thumbnail"><a href="./posts/tt20240813/worldFairs.html" class="no-external">
+<div class="quarto-post image-right" data-index="16" data-categories="VGlkeVR1ZXNkYXklMkNSJTJDTWFwcw==" data-listing-date-sort="1723593600000" data-listing-file-modified-sort="1798477856288" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="960">
+<div class="thumbnail"><a href="./posts/tt20240813/worldFairs.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/tt20240813/worldFairs_files/figure-html/unnamed-chunk-6-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/tt20240813/worldFairs.html" class="no-external">World’s Fairs</a>
+<a href="./posts/tt20240813/worldFairs.html" class="no-external-icon">World’s Fairs</a>
 </h3>
 <div class="listing-categories">
 
@@ -767,12 +829,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('TWFwcw=='); return false;">Maps</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/tt20240813/worldFairs.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/tt20240813/worldFairs.html" class="no-external-icon">
 <p>I’ve always wanted to play with making a map-based visualization</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/tt20240813/worldFairs.html" class="no-external">
+<a href="./posts/tt20240813/worldFairs.html" class="no-external-icon">
 <div class="listing-date">
 Aug 14, 2024
 </div>
@@ -782,15 +846,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="16" data-categories="V2VhdGhlciUyQ1B5dGhvbiUyQ1dlYi1zY3JhcGluZw==" data-listing-date-sort="1723075200000" data-listing-file-modified-sort="1776207014230" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="327">
-<div class="thumbnail"><a href="./posts/weatherScrape240808/weatherScrape.html" class="no-external">
+<div class="quarto-post image-right" data-index="17" data-categories="V2VhdGhlciUyQ1B5dGhvbiUyQ1dlYi1zY3JhcGluZw==" data-listing-date-sort="1723075200000" data-listing-file-modified-sort="1798477856320" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="327">
+<div class="thumbnail"><a href="./posts/weatherScrape240808/weatherScrape.html" class="no-external-icon" aria-hidden="true" tabindex="-1">
 
 <div class="listing-item-img-placeholder card-img-top" >&nbsp;</div>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/weatherScrape240808/weatherScrape.html" class="no-external">Scraping Weather Data-Proof of concept</a>
+<a href="./posts/weatherScrape240808/weatherScrape.html" class="no-external-icon">Scraping Weather Data-Proof of concept</a>
 </h3>
 <div class="listing-categories">
 
@@ -801,12 +865,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('V2ViLXNjcmFwaW5n'); return false;">Web-scraping</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/weatherScrape240808/weatherScrape.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/weatherScrape240808/weatherScrape.html" class="no-external-icon">
 <p>Scraping weather data near Zebulon, NC</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/weatherScrape240808/weatherScrape.html" class="no-external">
+<a href="./posts/weatherScrape240808/weatherScrape.html" class="no-external-icon">
 <div class="listing-date">
 Aug 8, 2024
 </div>
@@ -816,15 +882,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="17" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1722988800000" data-listing-file-modified-sort="1776207014200" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1468">
-<div class="thumbnail"><a href="./posts/olympic240805/olympicMedalData.html" class="no-external">
+<div class="quarto-post image-right" data-index="18" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1722988800000" data-listing-file-modified-sort="1798477856267" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="8" data-listing-word-count-sort="1468">
+<div class="thumbnail"><a href="./posts/olympic240805/olympicMedalData.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/olympic240805/olympicMedalData_files/figure-html/unnamed-chunk-7-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/olympic240805/olympicMedalData.html" class="no-external">Olympic countries: Fun facts and visualizations</a>
+<a href="./posts/olympic240805/olympicMedalData.html" class="no-external-icon">Olympic countries: Fun facts and visualizations</a>
 </h3>
 <div class="listing-categories">
 
@@ -833,12 +899,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/olympic240805/olympicMedalData.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/olympic240805/olympicMedalData.html" class="no-external-icon">
 <p>Countries by participation and medal count</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/olympic240805/olympicMedalData.html" class="no-external">
+<a href="./posts/olympic240805/olympicMedalData.html" class="no-external-icon">
 <div class="listing-date">
 Aug 7, 2024
 </div>
@@ -848,15 +916,15 @@ Steven Wolf
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="18" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1722556800000" data-listing-file-modified-sort="1776207014215" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="937">
-<div class="thumbnail"><a href="./posts/summerMovies/summerMovies.html" class="no-external">
+<div class="quarto-post image-right" data-index="19" data-categories="VGlkeVR1ZXNkYXklMkNS" data-listing-date-sort="1722556800000" data-listing-file-modified-sort="1798477856288" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="5" data-listing-word-count-sort="937">
+<div class="thumbnail"><a href="./posts/summerMovies/summerMovies.html" class="no-external-icon">
 
 <p class="card-img-top"><img loading='lazy' src="posts/summerMovies/summerMovies_files/figure-html/unnamed-chunk-3-1.png"  class="thumbnail-image card-img"/></p>
 
 </a></div>
 <div class="body">
 <h3 class="no-anchor listing-title">
-<a href="./posts/summerMovies/summerMovies.html" class="no-external">Summer Movies</a>
+<a href="./posts/summerMovies/summerMovies.html" class="no-external-icon">Summer Movies</a>
 </h3>
 <div class="listing-categories">
 
@@ -865,12 +933,14 @@ Steven Wolf
 <div class="listing-category" onclick="window.quartoListingCategory('Ug=='); return false;">R</div>
 
 </div>
-<div class="delink listing-description"><a href="./posts/summerMovies/summerMovies.html" class="no-external">
+<div class="listing-description">
+<a href="./posts/summerMovies/summerMovies.html" class="no-external-icon">
 <p>Analyzing the IMDB for movies with ‘summer’ in the title</p>
-</a></div>
+</a>
+</div>
 </div>
 <div class="metadata">
-<a href="./posts/summerMovies/summerMovies.html" class="no-external">
+<a href="./posts/summerMovies/summerMovies.html" class="no-external-icon">
 <div class="listing-date">
 Aug 2, 2024
 </div>
@@ -961,7 +1031,8 @@ Steven Wolf
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -970,8 +1041,69 @@ Steven Wolf
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -985,6 +1117,7 @@ Steven Wolf
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1147,44 +1280,54 @@ Steven Wolf
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1282,6 +1425,9 @@ Steven Wolf
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
