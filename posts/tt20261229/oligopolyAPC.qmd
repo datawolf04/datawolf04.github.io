@@ -1,0 +1,370 @@
+---
+title: "Who Profits From Open Access?"
+description: ""
+author: "Steven Wolf"
+date: "12/28/2026"
+categories:
+  - TidyTuesday
+  - R
+execute:
+  messages: false
+  warning: false
+  echo: false
+---
+
+This week's [#TidyTuesday](https://www.tidytuesday.com/) data comes from [Butler and colleagues (2023)](https://direct.mit.edu/qss/article/4/4/778/118070/The-oligopoly-s-shift-to-open-access-How-the-big), who estimated article processing charges (APCs) paid to five large academic publishers from 2015 to 2018. The [dataset readme](https://github.com/rfordatascience/tidytuesday/blob/main/data/2026/2026-12-29/readme.md) describes three objects: `apc` (journal-year estimates with lower and upper bounds), `countries` (fractionalized by author affiliation), and `oecd` (fractionalized by discipline). I'm focusing on `apc` to see who collected the money and whether it came from gold or hybrid journals.
+
+Some definitions:
+
+- **APCs**: Article Processing charges.
+- **OA**: Open Access. In this model, authors pay publication fees so that their research is freely available to all.
+- **Gold OA**: The entire journal is open access. Authors pay APCs.
+- **Hybrid OA**: Authors may choose to pay APCs to have their work openly available. Authors who do not choose this option have their work paywalled. 
+
+Many institutions (at least partially) fund APCs through their libraries. If a journal is Open Access, paying to get the approved research into that journal now saves having to pay access subscription charges later. Authors can also include APCs in their grant budgets as a part of their dissemination plan.
+
+I have personally published papers using both OA models. My paper [*Empirical approach to interpreting card-sorting data*](https://journals.aps.org/prper/abstract/10.1103/PhysRevSTPER.8.010124) was published in *Physical Review Physics Education Research* (back when it was a Special Topics journal) under the Gold OA model. My paper [*Social network development in classrooms*](https://appliednetsci.springeropen.com/articles/10.1007/s41109-022-00465-z) was published in *Applied Network Science* under the Hybrid OA model.
+
+(Note: Springer is down as of 24 December 2026 and is not restored as of the time of this post publishing. The link to my article should be correct once they restore their system.)
+
+```{r}
+load('apcData.RData')
+library(tidyverse)
+library(gt)
+library(scales)
+library(showtext)
+library(ggtext)
+
+showtext_opts(dpi = 225, regular.wt = 300, bold.wt = 800)
+
+theme_set(theme_classic(base_size = 14, base_family = 'sans'))
+
+font_add(
+  "fa7-brands",
+  "/usr/share/fonts/fontawesome-free-7.0.1-desktop/otfs/Font Awesome 7 Brands-Regular-400.otf"
+)
+showtext_auto(enable = TRUE)
+
+gh <- str_glue("<span style='font-family: \"fa7-brands\"'>&#xf09b;</span>")
+li <- str_glue("<span style='font-family:\"fa7-brands\"'>&#xf08c;</span>")
+ttText <- str_glue(
+  "**#TidyTuesday** &bull; Source: Butler et al. (2023), curated by Jen Richmond"
+)
+caption_text <- str_glue("{ttText} <br> {gh} datawolf04 {li} wolf-253b6625a")
+
+svg_icon <- function(name) {
+  str_glue(
+    "/usr/share/fonts/fontawesome-free-7.0.1-desktop/svgs/brands/{name}.svg"
+  ) |>
+    read_file() |>
+    str_remove("<!--.*?-->") |>
+    str_replace(
+      "<svg ",
+      "<svg style='height:0.85em;vertical-align:-0.1em;margin:0 0.15em' "
+    )
+}
+
+table_caption_text <- str_glue(
+  "<strong>#TidyTuesday</strong> &bull; Source: Butler et al. (2023), curated by Jen Richmond <br> {svg_icon('github')} datawolf04 {svg_icon('linkedin')} wolf-253b6625a"
+)
+
+theme_mine <- function(...) {
+  theme_minimal() %+replace%
+
+    theme(
+      legend.title = element_markdown(size = rel(0.8), hjust = 0.5),
+      legend.text = element_text(size = rel(0.7)),
+
+      plot.margin = margin(t = 20, r = 20, b = 20, l = 20),
+      plot.title = element_text(
+        size = rel(1.25),
+        margin = margin(0, 0, 10, 0),
+        hjust = 0.5
+      ),
+      plot.subtitle = element_text(
+        size = rel(1.25),
+        margin = margin(0, 0, 10, 0),
+        hjust = 0.5
+      ),
+      axis.title.x = element_text(
+        margin = margin(10, 0, 0, 0),
+        size = rel(0.8)
+      ),
+      axis.title.y = element_text(
+        margin = margin(0, 10, 0, 0),
+        size = rel(0.8),
+        angle = 90
+      ),
+      axis.text = element_text(size = rel(0.8)),
+      plot.caption = element_markdown(
+        size = rel(.7),
+        family = "sans",
+        color = "grey25",
+        lineheight = 0.6,
+        hjust = 1,
+        halign = 0,
+        margin = margin(t = 10, b = 5)
+      )
+    )
+}
+
+pub_rev <- apc |>
+  summarise(
+    revenue = sum(apc_lower_total),
+    upper = sum(apc_upper_total),
+    n_doi = sum(n_doi),
+    .by = c(parent_publisher, oa_status)
+  )
+
+pub_tot <- pub_rev |>
+  summarise(
+    lower = sum(revenue),
+    upper = sum(upper),
+    n_doi = sum(n_doi),
+    .by = parent_publisher
+  ) |>
+  mutate(share = lower / sum(lower)) |>
+  arrange(lower) |>
+  mutate(publisher = factor(parent_publisher, levels = parent_publisher))
+
+pub_rev <- pub_rev |>
+  mutate(
+    publisher = factor(parent_publisher, levels = levels(pub_tot$publisher))
+  )
+
+journal_counts <- apc |>
+  distinct(parent_publisher, source_id) |>
+  summarise(journals = n(), .by = parent_publisher)
+
+gold_mix <- pub_rev |>
+  select(publisher, oa_status, revenue) |>
+  pivot_wider(names_from = oa_status, values_from = revenue, values_fill = 0) |>
+  mutate(gold_pct = gold / (gold + hybrid)) |>
+  arrange(gold_pct) |>
+  mutate(publisher = factor(publisher, levels = publisher))
+
+gold_long <- gold_mix |>
+  select(publisher, gold, hybrid) |>
+  pivot_longer(
+    cols = c(gold, hybrid),
+    names_to = "oa_status",
+    values_to = "revenue"
+  ) |>
+  mutate(oa_status = factor(oa_status, levels = c("hybrid", "gold")))
+
+gold_labels <- gold_mix |>
+  mutate(
+    gold_lbl = str_glue("{round(100 * gold_pct)}%"),
+    hybrid_lbl = str_glue("{round(100 * (1 - gold_pct))}%")
+  )
+
+trend <- apc |>
+  summarise(
+    revenue = sum(apc_lower_total),
+    .by = c(parent_publisher, pub_year, oa_status)
+  ) |>
+  mutate(
+    parent_publisher = factor(
+      parent_publisher,
+      levels = rev(levels(pub_tot$publisher))
+    )
+  )
+
+price <- pub_rev |>
+  mutate(mean_apc = revenue / n_doi)
+
+apc_colors <- c(gold = "#E9A825", hybrid = "#2F6690")
+```
+
+## The bottom line
+
+Across 18,846 journal-year-OA records, the lower estimate comes to **$1.06 billion** and the upper estimate to **$1.14 billion**. Just one publisher accounts for more than half of it.
+
+```{r}
+pub_tot |>
+  left_join(
+    gold_mix |> transmute(parent_publisher = as.character(publisher), gold_pct),
+    by = "parent_publisher"
+  ) |>
+  left_join(journal_counts, by = "parent_publisher") |>
+  arrange(desc(lower)) |>
+  gt() |>
+  tab_header(
+    title = "Estimated APC revenue collected by the Big Five, 2015–2018"
+  ) |>
+  fmt_currency(columns = c(lower, upper), decimals = 0) |>
+  fmt_percent(columns = c(share, gold_pct), decimals = 1) |>
+  fmt_number(columns = c(n_doi, journals), decimals = 0) |>
+  cols_label(
+    parent_publisher = "Publisher",
+    lower = "Lower estimate",
+    upper = "Upper estimate",
+    share = "Share of total",
+    gold_pct = "Gold share",
+    n_doi = "Publications",
+    journals = "Journals"
+  ) |>
+  cols_hide(columns = publisher) |>
+  tab_source_note(source_note = html(table_caption_text))
+```
+
+## Springer-Nature dominates the gold rush
+
+Springer-Nature collected about **$590M (55.6%)** of the estimated total — more than the other four publishers combined ($471M). Elsevier is a distant second at $221M (20.9%), followed by Wiley, Taylor & Francis, and Sage.
+
+```{r}
+ggplot(pub_rev, aes(y = publisher, x = revenue, fill = oa_status)) +
+  geom_col() +
+  geom_text(
+    data = pub_tot,
+    aes(
+      y = publisher,
+      x = lower + 1.2e7,
+      label = str_glue("${round(lower / 1e6)}M ({round(100 * share)}%)")
+    ),
+    inherit.aes = FALSE,
+    hjust = 0,
+    size = 3.2
+  ) +
+  scale_x_continuous(
+    labels = label_dollar(scale = 1e-6, suffix = "M"),
+    expand = expansion(mult = c(0, 0.28))
+  ) +
+  scale_fill_manual(values = apc_colors, labels = c("Gold OA", "Hybrid OA")) +
+  labs(
+    title = "Open Access article processing charges",
+    subtitle = "Over $1.06B collected 2015-2018",
+    x = "Estimated APC revenue (US$)",
+    y = "",
+    fill = "OA status",
+    caption = caption_text
+  ) +
+  theme_mine() +
+  theme(
+    legend.position = "inside",
+    legend.position.inside = c(0.98, 0.35),
+    legend.justification = c(1, 1)
+  )
+```
+
+## Gold or hybrid? It depends on the publisher
+
+The gold-versus-hybrid split is not uniform across the oligopoly. Elsevier's APC revenue is **79% hybrid**, and Wiley's is 63% hybrid. Springer-Nature, Sage, and Taylor & Francis flip that pattern, with roughly two-thirds to three-quarters coming from gold journals. Springer-Nature's gold journals alone account for almost 42% of all APC revenue in the dataset.
+
+```{r}
+ggplot(gold_long, aes(y = publisher, x = revenue, fill = oa_status)) +
+  geom_col(position = "fill", width = 0.72) +
+  geom_text(
+    data = gold_labels,
+    aes(y = publisher, x = gold_pct / 2, label = gold_lbl),
+    inherit.aes = FALSE,
+    color = "white",
+    size = 3.5,
+    fontface = "bold"
+  ) +
+  geom_text(
+    data = gold_labels,
+    aes(y = publisher, x = gold_pct + (1 - gold_pct) / 2, label = hybrid_lbl),
+    inherit.aes = FALSE,
+    color = "white",
+    size = 3.5,
+    fontface = "bold"
+  ) +
+  scale_x_continuous(labels = percent_format()) +
+  scale_fill_manual(
+    values = apc_colors,
+    breaks = c("gold", "hybrid"),
+    labels = c("Gold OA", "Hybrid OA")
+  ) +
+  labs(
+    title = "Share of estimated APC revenue by OA status",
+    x = "Share of publisher APC revenue",
+    y = "",
+    fill = "OA status",
+    caption = caption_text
+  ) +
+  theme_mine() +
+  theme(
+    legend.position = "top",
+    legend.direction = "horizontal",
+    legend.justification = "center",
+    legend.box.just = "center",
+    legend.title = element_blank(),
+    legend.margin = margin(t = 0, b = 15)
+  )
+```
+
+There is a price story underneath that split. Dividing estimated revenue by the number of DOI-bearing publications gives an average APC per article, and hybrid articles are consistently about twice as expensive as gold ones — from $1,057 vs. $2,715 at Elsevier to $2,253 vs. $3,343 at Wiley.
+
+```{r}
+ggplot(price, aes(x = mean_apc, y = publisher, fill = oa_status)) +
+  geom_col(position = position_dodge(width = 0.75), width = 0.65) +
+  geom_text(
+    aes(label = dollar(mean_apc, accuracy = 1)),
+    position = position_dodge(width = 0.75),
+    hjust = -0.1,
+    size = 3
+  ) +
+  scale_x_continuous(labels = label_dollar(), limits = c(0, 4200)) +
+  scale_fill_manual(
+    values = apc_colors,
+    breaks = c("hybrid", "gold"),
+    labels = c("Hybrid OA", "Gold OA")
+  ) +
+  labs(
+    title = "Cost of Hybrid OA vs. Gold OA",
+    x = "Average APC per article (US$)",
+    y = "",
+    fill = "OA status",
+    caption = caption_text
+  ) +
+  theme_mine() +
+  theme(
+    legend.position = "inside",
+    legend.position.inside = c(0.98, 0.98),
+    legend.justification = c(1, 1)
+  )
+```
+
+## Four years of growth
+
+Total estimated APC revenue climbed from about $202M in 2015 to $335M in 2018. Gold revenue grew from $130M to $187M while hybrid revenue more than doubled from $72M to $149M. Every publisher saw its hybrid line rise, but Springer-Nature's gold line is the one that towers over the rest.
+
+```{r}
+ggplot(
+  trend,
+  aes(x = pub_year, y = revenue, color = oa_status, group = oa_status)
+) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  facet_wrap(vars(parent_publisher), ncol = 3, scales = "free_y") +
+  scale_x_continuous(breaks = 2015:2018) +
+  scale_y_continuous(labels = label_dollar(scale = 1e-6, suffix = "M")) +
+  scale_color_manual(values = apc_colors, labels = c("Gold OA", "Hybrid OA")) +
+  labs(
+    title = "APC revenue growth from 2015 to 2018",
+    x = "",
+    y = "Estimated APC revenue",
+    color = "OA status",
+    caption = caption_text
+  ) +
+  theme_mine() +
+  theme(
+    legend.position = "inside",
+    legend.position.inside = c(0.86, 0.30),
+    legend.justification = c(0.5, 0.5),
+    plot.caption = element_markdown(
+      size = rel(.7),
+      family = "sans",
+      color = "grey25",
+      lineheight = 0.6,
+      hjust = 1,
+      halign = 0,
+      margin = margin(t = 0, b = 5)
+    )
+  )
+```
+
+## Caveats
+
+These are estimates, not invoices: the `apc_lower` and `apc_upper` columns document multiple price sources, and some journals charge per page or conditionally rather than a flat fee, which widens the gap between the $1.06B and $1.14B totals. OA status comes from the April 2022 Unpaywall snapshot applied to 2015–2018 publications, so a journal's label may not reflect its status at the time. And as the readme notes, these data are for descriptive exploration — there is plenty of room for confounding, so I'm not drawing causal conclusions about publisher pricing behavior.

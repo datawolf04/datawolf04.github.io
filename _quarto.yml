@@ -1,5 +1,9 @@
 project:
   type: website
+  render:
+    - "*.qmd"
+    - "posts/**/*.qmd"
+    - "readme.md"
 
 website:
   title: "Steven Wolf - Data World"
